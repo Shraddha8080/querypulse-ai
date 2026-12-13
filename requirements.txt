@@ -1,0 +1,7 @@
+google-genai
+langgraph
+chromadb
+sqlparse
+streamlit
+pandas
+plotly

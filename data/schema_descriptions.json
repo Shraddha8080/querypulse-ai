@@ -1,0 +1,27 @@
+[
+  {
+    "table_name": "customers",
+    "description": "Customer profiles including customer_id, full_name, email, city, state, and signup_date (YYYY-MM-DD). Join to orders on customer_id.",
+    "ddl": "CREATE TABLE customers (customer_id TEXT PRIMARY KEY, full_name TEXT, email TEXT, city TEXT, state TEXT, signup_date TEXT);"
+  },
+  {
+    "table_name": "products",
+    "description": "Product catalog with product_id, product_name, category ('Electronics', 'Furniture', 'Home & Kitchen', 'Footwear', 'Books'), unit_price, and cost_price. Gross profit per unit is unit_price - cost_price.",
+    "ddl": "CREATE TABLE products (product_id TEXT PRIMARY KEY, product_name TEXT, category TEXT, unit_price REAL, cost_price REAL);"
+  },
+  {
+    "table_name": "orders",
+    "description": "Order header table with order_id, customer_id, order_status ('delivered', 'shipped', 'cancelled'), and order_date (YYYY-MM-DD). Completed sales usually filter order_status = 'delivered'.",
+    "ddl": "CREATE TABLE orders (order_id TEXT PRIMARY KEY, customer_id TEXT, order_status TEXT, order_date TEXT);"
+  },
+  {
+    "table_name": "order_items",
+    "description": "Line items within each order: order_id, product_id, quantity, item_price, and freight_value. Line item sales revenue is quantity * item_price.",
+    "ddl": "CREATE TABLE order_items (order_item_id INTEGER PRIMARY KEY, order_id TEXT, product_id TEXT, quantity INTEGER, item_price REAL, freight_value REAL);"
+  },
+  {
+    "table_name": "payments",
+    "description": "Payment transactions linked by order_id, including payment_method ('UPI', 'Credit Card', 'Debit Card', 'Net Banking'), payment_amount, and payment_status ('paid', 'refunded').",
+    "ddl": "CREATE TABLE payments (payment_id TEXT PRIMARY KEY, order_id TEXT, payment_method TEXT, payment_amount REAL, payment_status TEXT);"
+  }
+]
